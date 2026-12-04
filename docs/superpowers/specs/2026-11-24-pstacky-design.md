@@ -80,7 +80,7 @@ sha and rebuilds.
 1. Verify the vendored clone (`vendor/cursor-plugins`, gitignored) is at the pin.
 2. Copy every `pstack/skills/*` directory byte-for-byte, pruning build junk.
 3. Insert exactly one line after the first H1 of each upstream skill:
-   `In Hermes, read [the pstacky adapter](references/pstacky-adapter.md) once per session before you follow this file.`
+   `In Hermes, read [the pstacky adapter](../../docs/harness/hermes.md) once per session before you follow this file. It maps the Cursor names in pstack to Hermes tools.`
 4. Rewrite relative links that leave the skill directory to pinned GitHub URLs.
 5. Copy `pstack/agents/*` to `agents/`, and each agent a skill spawns into that
    skill's `references/agents/` (`poteto-mode`/`poteto-help` → poteto-agent;
