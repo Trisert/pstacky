@@ -1,11 +1,11 @@
 # pstacky — design
 
 Date: 2026-11-24
-Status: draft for review
+Status: implemented (package 0.2.0, upstream pstack 0.15.51)
 
 ## Context
 
-pstack (Lauren Tan, MIT) is a 59-skill agent-method stack. Three community Hermes
+pstack (Lauren Tan, MIT) is a 60-skill agent-method stack. Three community Hermes
 ports exist and each trades something away:
 
 - `khaeransori/pstack-hermes` — byte-for-byte + adapter, pinned, but its adapter
@@ -55,7 +55,7 @@ NOTICE                          attribution + pin
 UPSTREAM_PIN                    sha + upstream version
 README.md                       install, modes, update
 LICENSE                         MIT
-skills/<58 upstream>/           SKILL.md + upstream references/scripts
+skills/<59 upstream>/           SKILL.md + upstream references/scripts
   references/agents/<agent>.md  only the agents that skill spawns
 skills/deslop/SKILL.md          cursor-team-kit, byte-for-byte, no adapter line
 agents/poteto-agent.md          upstream copy
@@ -80,7 +80,7 @@ sha and rebuilds.
 1. Verify the vendored clone (`vendor/cursor-plugins`, gitignored) is at the pin.
 2. Copy every `pstack/skills/*` directory byte-for-byte, pruning build junk.
 3. Insert exactly one line after the first H1 of each upstream skill:
-   `In Hermes, read [the pstacky adapter](references/pstacky-adapter.md) once per session before you follow this file.`
+   `In Hermes, read [the pstacky adapter](../../docs/harness/hermes.md) once per session before you follow this file. It maps the Cursor names in pstack to Hermes tools.`
 4. Rewrite relative links that leave the skill directory to pinned GitHub URLs.
 5. Copy `pstack/agents/*` to `agents/`, and each agent a skill spawns into that
    skill's `references/agents/` (`poteto-mode`/`poteto-help` → poteto-agent;
@@ -129,10 +129,10 @@ always valid; single-model mode writes only the budget line. Idempotent.
 
 ## Validation (`tools/validate.py`)
 
-- 59 skills; `name:` unique, kebab-case, matches directory.
+- 60 skills; `name:` unique, kebab-case, matches directory.
 - Every upstream skill has exactly one adapter line that resolves to
   `docs/harness/hermes.md`; `deslop` has neither. One shared adapter, not a copy
-  per skill: 59 copies tripped the install scanner 158 times.
+  per skill: a copy per skill tripped the install scanner 158 times.
 - Every `TERMS` entry used in a skill has a row in the adapter.
 - No `{{`, `TODO`, `FIXME` placeholders in generated files.
 - No relative link escapes the skill directory; no absolute host paths.
@@ -151,7 +151,7 @@ always valid; single-model mode writes only the budget line. Idempotent.
 
 ## Rollout
 
-1. Build v0.1.0 at the current upstream pin.
+1. Build v0.1.0 at the then-current upstream pin (shipped; now v0.2.0 at pstack 0.15.51).
 2. Install on `jos` alongside `pstack-hermes` (different plugin name) and run one
    real task with routed mode.
 3. If it behaves, remove `pstack-hermes`; keep `deslop` in the package so the

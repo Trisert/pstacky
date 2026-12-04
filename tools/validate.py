@@ -85,8 +85,8 @@ def validate(root: Path = ROOT) -> list[str]:
             problems.append("plugin.json license is not MIT")
 
     skills = skill_dirs(root)
-    if len(skills) != 59:
-        problems.append(f"expected 59 skills, found {len(skills)}")
+    if len(skills) != 60:
+        problems.append(f"expected 60 skills, found {len(skills)}")
     names: set[str] = set()
 
     for skill in skills:

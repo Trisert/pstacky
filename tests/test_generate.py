@@ -58,7 +58,7 @@ class BuildTests(unittest.TestCase):
 
     def test_counts(self) -> None:
         skills = [r for r in self.build.files if r.count("/") == 2 and r.endswith("/SKILL.md")]
-        self.assertEqual(len(skills), 59)
+        self.assertEqual(len(skills), 60)
         self.assertNotIn("skills/make-bot-ui/SKILL.md", self.build.files)
         self.assertIn("skills/deslop/SKILL.md", self.build.files)
         self.assertEqual(
