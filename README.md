@@ -20,6 +20,10 @@ fixtures with invisible Unicode and dense string parsing, which the scanner read
 as obfuscation. pstacky runs no code on install. Read the findings before you
 pass `--force`; `--force` applies to this one install only.
 
+`/statechart` runs its own Node/Bun scripts. Its first TLA+ or Lean 4 run
+fetches TLC and Java, or the pinned Lean 4 toolchain, via `mise`, and needs
+network access.
+
 Install into a profile with `hermes -p <profile> plugins install ...`.
 
 Skills land in the plugin namespace: `/pstacky:poteto-mode`,

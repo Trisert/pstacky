@@ -27,7 +27,7 @@ PIN_FILE = ROOT / "UPSTREAM_PIN"
 ADAPTER_SRC = ROOT / "docs" / "harness" / "hermes.md"
 
 PLUGIN_NAME = "pstacky"
-PACKAGE_VERSION = "0.1.0"
+PACKAGE_VERSION = "0.2.0"
 DESCRIPTION = (
     "pstack for Hermes Agent, 1:1: every upstream skill byte for byte, a "
     "Cursor-to-Hermes adapter that works single-model or routed, and deslop."
